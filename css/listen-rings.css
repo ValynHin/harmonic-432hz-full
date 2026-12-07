@@ -47,3 +47,13 @@
 }
 
 @media (max-width: 600px) { .wire .hero .nav__logo { font-size: 22px; } }
+
+@media (max-width: 600px) {
+  .wire .buy__total { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 12px; }
+  .wire .buy__sum { display: contents; }
+  .wire .buy__price { order: 1; }
+  .wire .buy__total .btn { order: 2; }
+  .wire .buy__sum .body-sm { order: 3; }
+}
+
+.wire .being .head > .label.muted { color: var(--muted); }
