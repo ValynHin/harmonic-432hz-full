@@ -72,3 +72,4 @@
 .wire .hero .feature img[src*="original.svg"] { -webkit-mask-image: url(../assets/icons/original-wave.svg?v=2); mask-image: url(../assets/icons/original-wave.svg?v=2); }
 .wire .hero .feature img[src*="music.svg"] { -webkit-mask-image: url(../assets/icons/music.svg); mask-image: url(../assets/icons/music.svg); }
 .wire .hero .feature img { width: 44px; height: 44px; margin: -2px 0; }
+.wire .hero .nav__icon[aria-label="LinkedIn"]::after { -webkit-mask-image: url(../assets/icons/linkedin.svg); mask-image: url(../assets/icons/linkedin.svg); }
