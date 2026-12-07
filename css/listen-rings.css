@@ -59,3 +59,9 @@
 .wire .being .head > .label.muted { color: var(--muted); }
 
 .wire .hero .nav__logo, .wire .hero .nav__logo ~ * { position: relative; top: -16px; }
+
+/* social icons in Moss: the SVG is used as a mask, the focus outline stays visible */
+.wire .hero .nav__icon { position: relative; }
+.wire .hero .nav__icon img { opacity: 0; }
+.wire .hero .nav__icon::after { content: ""; position: absolute; inset: 0; background: var(--moss, #dfe8dc); -webkit-mask: url(../assets/icons/facebook.svg) center / 24px no-repeat; mask: url(../assets/icons/facebook.svg) center / 24px no-repeat; }
+.wire .hero .nav__icon[aria-label="Instagram"]::after { -webkit-mask-image: url(../assets/icons/instagram.svg); mask-image: url(../assets/icons/instagram.svg); }
