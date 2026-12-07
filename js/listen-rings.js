@@ -62,7 +62,7 @@
   const draw = () => {
     const w = hero.clientWidth, h = hero.clientHeight;
     circles.forEach((c, i) => {
-      const r = Math.max(0, w / 2 - (w >= 1600 ? 180 : w >= 1440 ? 120 : 24) - i * 42);
+      const r = Math.max(0, w / 2 - (w >= 1600 ? 60 : w >= 1440 ? 120 : 24) - i * 42);
       c.setAttribute('cx', w / 2);
       c.setAttribute('cy', h / 2);
       c.setAttribute('r', r);
