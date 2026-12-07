@@ -1,0 +1,262 @@
+/* Variant 2: static module "From doing to simply being" (Figma 1933:5660) */
+.being { z-index: 2; background: var(--cream); }
+.being__wrap { display: flex; flex-direction: column; align-items: center; gap: var(--space); }
+.being__top { display: flex; flex-direction: column; gap: 56px; width: 100%; }
+.being .head .h2 { max-width: 900px; }
+.being .head .body { max-width: 760px; }
+.being__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.being__card { display: flex; flex-direction: column; gap: 12px; }
+.being__pic { width: 100%; height: 420px; border-radius: 6px; object-fit: cover; margin-bottom: 20px; }
+.being__thoughts { --chip-s: 1; position: relative; overflow: hidden; background: var(--moss); }
+.being__thoughts .chip { transform: translate(-50%, -50%) rotate(var(--r)); }
+.being__close { max-width: 760px; text-align: center; }
+
+@media (max-width: 900px) {
+  .being__pair { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
+@media (max-width: 600px) {
+  .being__pic { height: 340px; }
+  .being__thoughts .chip { padding: 8px 13px; font-size: 13px; }
+  .being__thoughts .chip--extra:nth-child(even) { display: none; }
+  .being__close { font-size: 26px; line-height: 32px; }
+}
+
+/* v3: heap chips are placed by js/fall.js */
+.being__thoughts[data-fall] .chip { left: 0; top: 0; transform: none; }
+
+/* v3 only: one phrase under each picture, air before the dark block */
+.v3 .being__pic { margin-bottom: clamp(24px, 3vw, 40px); }
+.v3 .being__card { gap: 0; }
+.v3 .being__phrase {
+  max-width: 480px; margin-inline: auto; text-align: center; text-wrap: balance;
+  font-family: Newsreader, Georgia, serif; font-size: 22px; line-height: 30px;
+}
+.v3 .being { padding-bottom: 100px; }
+/* 150px from the sound cards to the next heading: 50 here + 100 top padding of .ways */
+.v3 .listen { min-height: 0; padding-bottom: 50px; }
+@media (max-width: 900px) { .v3 .listen { padding-bottom: 6px; } }
+.v3 .listen { padding-top: 100px; }
+/* header paragraph: each sentence on its own line */
+.v3 .sentence { display: block; text-wrap: balance; }
+@media (max-width: 600px) {
+  .v3 .being__phrase { font-size: 19px; line-height: 27px; }
+  .v3 .being .head .sentence + .sentence { margin-top: 12px; }
+}
+/* chips 15% see-through */
+.v3 .being__thoughts .chip { opacity: 0.85; }
+/* v3: headline, line and button sit a little higher in the sky */
+.v3 .hero--centered .center { position: relative; top: calc(-1 * clamp(16px, 5vh, 56px)); }
+@media (max-width: 600px) { .v3 .hero--centered .center { top: -12px; } }
+
+/* Variant 4: the thoughts circle on an ink picture (js/orbit.js) */
+.being__orbit { position: relative; overflow: hidden; background: var(--ink); }
+.being__orbit svg { position: absolute; left: 50%; top: 50%; overflow: visible; fill: var(--cream); }
+.being__orbit .orbit__guide { fill: none; stroke: var(--cream); stroke-opacity: .45; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 0 9; }
+.being__orbit .orbit__ring { font-family: "DM Sans", sans-serif; font-weight: 500; letter-spacing: .06em; will-change: transform; animation: orbit linear infinite; }
+.being__orbit.is-paused .orbit__ring { animation-play-state: paused; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .being__orbit .orbit__ring { animation: none; } }
+
+/* Variant 5: one scroll story (js/tale.js). Without it the two pictures simply stack. */
+.tale { width: 100%; }
+.tale__frame { position: relative; display: flex; flex-direction: column; gap: 24px; }
+.v5 .tale .being__orbit { margin: 0; }
+.tale__room { width: 100%; height: 420px; object-fit: cover; border-radius: 6px; }
+.tale__ripple { display: none; }
+.tale__lines { display: grid; gap: 16px; margin-top: 32px; }
+
+.tale--live { height: 270vh; }
+.tale--live .tale__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.tale--live .tale__frame { display: block; height: min(74svh, 760px); overflow: hidden; border-radius: 6px; isolation: isolate; }
+.v5 .tale--live .being__orbit { height: 100%; }
+.tale--live .tale__room { position: absolute; inset: 0; height: 100%; clip-path: circle(var(--open, 0px) at 50% 50%); transform: scale(var(--zoom, 1.12)); }
+.tale--live .tale__ripple { display: block; position: absolute; left: 50%; top: 50%; width: calc(var(--open, 0px) * 2); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 1px solid rgba(255, 253, 248, .7); outline: 18px solid rgba(255, 253, 248, .1); opacity: var(--ripple, 0); pointer-events: none; }
+.tale--live .tale__lines { gap: 0; margin-top: 28px; }
+.tale--live .tale__lines p { grid-area: 1 / 1; transition: opacity 450ms ease, transform 450ms ease; }
+.tale--live .tale__lines p:last-child, .tale--live.is-listening .tale__lines p:first-child { opacity: 0; transform: translateY(10px); }
+.tale--live.is-listening .tale__lines p:last-child { opacity: 1; transform: none; }
+@media (max-width: 600px) { .tale--live .tale__frame { height: 56svh; } .tale__room { object-position: 76% 50%; } }
+.v5 .tale--live .being__phrase { max-width: 900px; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.3; }
+
+/* Variant 6: full-screen story (js/epic.js). Without it the pictures and lines simply stack. */
+.v6 .being { padding-bottom: 56px; }
+.epic { position: relative; background: var(--cream); }
+.epic__frame { position: relative; display: flex; flex-direction: column; }
+.v6 .epic .being__orbit { margin: 0; border-radius: 0; }
+.epic__room { width: 100%; height: 70vh; object-fit: cover; }
+.epic__ripple, .epic__shade { display: none; }
+.epic__line { margin: 32px auto; max-width: 900px; padding: 0 24px; text-align: center; text-wrap: balance; font-family: Newsreader, Georgia, serif; font-size: clamp(26px, 3.6vw, 52px); line-height: 1.2; }
+
+/* one screen of story is held, then 100vh in which the dark module covers it */
+.epic--live { height: 420vh; }
+.epic--live .epic__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.epic--live .epic__frame { display: block; height: 100%; overflow: hidden; isolation: isolate; clip-path: inset(0 var(--inset, 0px) round var(--round, 0px)); }
+.v6 .epic--live .being__orbit { height: 100%; }
+.v6 .epic--live .orbit__ring { will-change: auto; }
+.epic--live .epic__room { position: absolute; inset: 0; height: 100%; clip-path: circle(var(--open, 0px) at 50% 50%); transform: scale(var(--zoom, 1.12)); }
+.epic--live .epic__ripple { display: block; position: absolute; left: 50%; top: 50%; width: calc(var(--open, 0px) * 2); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 1px solid rgba(255, 253, 248, .7); outline: 18px solid rgba(255, 253, 248, .1); opacity: var(--ripple, 0); pointer-events: none; }
+.epic--live .epic__shade { display: block; position: absolute; inset: 0; background: rgba(20, 28, 25, .56); opacity: var(--dim, 0); pointer-events: none; }
+.epic--live .epic__line { position: absolute; left: 0; right: 0; margin: 0 auto; color: var(--cream); pointer-events: none; transition: opacity 500ms ease, transform 500ms ease; }
+.epic--live .epic__line--first { bottom: 0; max-width: none; padding: 18vh max(24px, calc((100% - 900px) / 2)) 7vh; background: linear-gradient(transparent, rgba(24, 33, 30, .88) 55%, rgba(24, 33, 30, .96)); }
+.epic--live .epic__line--last { top: 50%; translate: 0 -50%; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(16px); }
+.epic--live.is-opening .epic__line--first { opacity: 0; transform: translateY(16px); }
+.epic--live.is-ending .epic__line--last { opacity: 1; transform: none; }
+.v6 .epic--live + .listen { position: relative; z-index: 5; margin-top: -100vh; box-shadow: none; }
+@media (max-width: 600px) { .epic__room { object-position: 72% 50%; } }
+
+.epic--live .epic__room, .tale--live .tale__room { will-change: clip-path, transform; }
+
+/* v5: framed story, then full screen, then the dark module slides up (js/talex.js) */
+.tale__end, .tale__shade { display: none; }
+.v5x .being { padding-bottom: 0; }
+.talex:not(.talex--live) { padding: 0 20px 56px; }
+.talex--live { position: relative; height: 480vh; background: var(--cream); }
+.talex--live .tale__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.talex--live .tale__frame { position: absolute; inset: 0; display: block; overflow: hidden; isolation: isolate; background: var(--ink); clip-path: inset(var(--top) var(--side) var(--bottom) var(--side) round var(--round)); }
+.v5 .talex--live .being__orbit { position: absolute; inset: 0; height: 100%; border-radius: 0; transform: translateY(var(--dy, 0px)); }
+.talex--live .tale__room { position: absolute; inset: 0; height: 100%; border-radius: 0; will-change: clip-path, transform; transform: translateY(var(--dy, 0px)) scale(var(--scale, 1)); clip-path: circle(var(--clip, 0px) at 50% 50%); }
+.talex--live.is-open .tale__room { clip-path: none; }
+.talex--live .tale__ripple { display: block; position: absolute; left: 50%; top: 50%; width: calc(var(--open, 0px) * 2); aspect-ratio: 1; translate: -50% calc(-50% + var(--dy, 0px)); border-radius: 50%; border: 1px solid rgba(255, 253, 248, .7); outline: 18px solid rgba(255, 253, 248, .1); opacity: var(--ripple, 0); pointer-events: none; }
+.talex--live .tale__shade { display: block; position: absolute; inset: 0; background: rgba(20, 28, 25, .56); opacity: var(--dim, 0); pointer-events: none; }
+.talex--live .tale__lines { position: absolute; left: 24px; right: 24px; top: var(--lines); margin: 0; gap: 0; opacity: var(--under, 1); }
+.talex--live .tale__lines p { grid-area: 1 / 1; transition: opacity 450ms ease, transform 450ms ease; }
+.talex--live .tale__lines p:last-child, .talex--live.is-listening .tale__lines p:first-child { opacity: 0; transform: translateY(10px); }
+.talex--live.is-listening .tale__lines p:last-child { opacity: 1; transform: none; }
+.v5 .talex--live .being__phrase { max-width: 900px; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.3; }
+.talex--live .tale__end { display: block; position: absolute; left: 24px; right: 24px; top: 50%; translate: 0 -50%; max-width: 900px; margin: 0 auto; text-align: center; text-wrap: balance; color: var(--cream); text-shadow: 0 2px 24px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(16px); transition: opacity 500ms ease, transform 500ms ease; pointer-events: none; }
+.talex--live.is-ending .tale__end { opacity: 1; transform: none; }
+.v5x .talex--live + .listen { position: relative; z-index: 5; margin-top: -100vh; box-shadow: none; }
+
+/* Variant 7: one thread runs from the first line to the second */
+.v7 .being__pic { margin-bottom: 40px; }
+.v7 .being__card { position: relative; }
+.v7 .being__phrase { max-width: 520px; padding-top: 44px; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.3; }
+.v7 .being__card:first-child .being__phrase { color: var(--muted); }
+.v7 .thread__word { color: var(--clay-text); }
+.v7 .being__card::before { content: ""; position: absolute; z-index: 1; top: 455px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; border: 1px solid var(--clay-text); background: var(--cream); }
+.v7 .being__card:last-child::before { background: var(--clay-text); }
+.v7 .being__card:first-child::after { content: ""; position: absolute; top: 460px; left: 50%; width: calc(100% + 24px); height: 1px; background: var(--clay-text); transform-origin: left; }
+.v7 [data-thread] .being__card:first-child::after { transition: transform 1100ms cubic-bezier(.45, 0, .2, 1) 300ms; }
+.v7 [data-thread].is-waiting .being__card:first-child::after { transform: scaleX(0); }
+.v7 [data-thread] .being__card:last-child::before, .v7 [data-thread] .being__card:last-child .being__phrase { transition: opacity 600ms ease 1200ms; }
+.v7 [data-thread].is-waiting .being__card:last-child::before, .v7 [data-thread].is-waiting .being__card:last-child .being__phrase { opacity: 0; }
+@media (max-width: 900px) {
+  .v7 .being__pic { margin-bottom: 28px; }
+  .v7 .being__phrase { padding-top: 0; font-size: 24px; }
+  .v7 .being__card::before { content: none; }
+  .v7 .being__card:first-child::after { position: static; width: 1px; height: 48px; margin: 24px auto -16px; transform-origin: top; }
+  .v7 [data-thread].is-waiting .being__card:first-child::after { transform: scaleY(0); }
+}
+@media (prefers-reduced-motion: reduce) { .v7 [data-thread] * , .v7 [data-thread] *::before, .v7 [data-thread] *::after { transition: none !important; } }
+
+/* Variant 8: the lines sit on the pictures */
+.v8 .being__card { position: relative; border-radius: 6px; overflow: hidden; }
+.v8 .being__pic { height: 520px; margin: 0; }
+.v8 .being__phrase { position: absolute; left: 0; right: 0; bottom: 0; max-width: none; margin: 0; padding: 120px max(24px, calc((100% - 460px) / 2)) 36px; color: var(--cream); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.25; pointer-events: none; background: linear-gradient(transparent, rgba(20, 29, 26, .82) 58%, rgba(20, 29, 26, .94)); }
+@media (max-width: 900px) {
+  .v8 .being__pair { gap: 16px; }
+  .v8 .being__pic { height: 440px; }
+  .v8 .being__phrase { padding: 96px 20px 24px; font-size: 23px; }
+}
+
+/* Variant 9: zigzag, the eye goes from the first thought across to the second */
+.v9 .being__pair { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.v9 .being__card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: center; }
+.v9 .being__pic { height: 460px; margin: 0; }
+.v9 .being__phrase { max-width: 520px; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.25; }
+.v9 .being__card:first-child .being__phrase { align-self: end; margin-bottom: 40px; }
+.v9 .being__card:last-child .being__phrase { order: -1; align-self: start; margin-top: 40px; }
+@media (max-width: 900px) {
+  .v9 .being__pair { gap: 12px; }
+  .v9 .being__card { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .v9 .being__pic { height: 340px; }
+  .v9 .being__card .being__phrase:nth-child(n) { align-self: auto; margin-block: 0; margin-inline: auto; font-size: 25px; }
+}
+
+/* v4 with the wireframe copy */
+.wire .being__card { gap: 12px; }
+.wire .being__pic { margin-bottom: 20px; }
+.wire .being__close { max-width: 900px; }
+@media (max-width: 600px) { .wire .being__close .sentence + .sentence { margin-top: 14px; } }
+.wire .being .muted { color: var(--ink); }
+/* same outlined card as the authors further down */
+.wire .being__pair { gap: 20px; }
+.wire .being__card { padding: 20px 20px 36px; border: 1px solid var(--clay-line); border-radius: 6px; }
+.wire .being__pic { border-radius: 3px; margin-bottom: 16px; }
+.wire .being .being__card .muted { color: var(--muted); }
+.wire .being .being__card .body-sm.muted { color: var(--ink); }
+.wire .being__close { line-height: 46px; }
+@media (max-width: 900px) { .wire .being__close { line-height: 37px; } }
+/* spacing as in the author cards: photo 32, label to name 20, name to text 16 */
+.wire .being__card { gap: 16px; }
+.wire .being__pic { margin-bottom: 16px; }
+.wire .being__card h3 { margin-top: 4px; }
+
+/* v10: the ending reads in two steps, a quiet sentence and then one large line */
+.v10 .ending { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.v10 .ending__lead { max-width: 640px; font-size: 18px; line-height: 26px; text-wrap: balance; }
+.v10 .ending__line { max-width: 640px; }
+/* design system text style "Feature": Newsreader Light 42/50 */
+.v10 .ending__line { font-size: 42px; line-height: 50px; font-variation-settings: "opsz" 42; }
+@media (max-width: 600px) { .v10 .ending__line { font-size: 32px; line-height: 40px; font-variation-settings: "opsz" 32; } }
+
+/* hero: the three features sit a little higher (v4 and v10) */
+.wire .hero--centered .features { position: relative; top: calc(-1 * clamp(12px, 3vh, 32px)); }
+@media (max-width: 600px) { .wire .hero--centered .features { top: -10px; } }
+/* and further apart from each other */
+.wire .hero--centered .features { max-width: 1140px; }
+@media (max-width: 600px) { .wire .hero--centered .features { gap: 24px; } }
+
+/* v4 and v10: the sound samples and the next module on Deep Sage */
+.wire .listen, .wire .ways { background: var(--deep-sage); }
+
+/* v4 and v10: forest path behind the final call to action */
+.wire .cta__bg { left: 0; top: 0; width: 100%; height: 100%; object-position: 50% 62%; }
+.wire .cta::after { background: rgba(10, 22, 16, 0.42); }
+/* parallax room above and below (js/parallax-cta.js) */
+.wire .cta__bg { top: -12%; height: 124%; object-position: 50% 46%; will-change: transform; } /* soft travel; framed on the trees and the light */
+@media (max-width: 600px) { .wire .cta__bg { top: -7%; height: 114%; } }
+
+/* v4 and v10: a soft shadow lifts the sound cards off Deep Sage */
+.wire .sound-card { box-shadow: 0 18px 40px -18px rgba(12, 20, 15, 0.2); }
+/* room for that shadow inside the swipeable row */
+@media (max-width: 1100px) { .wire .sounds { padding-bottom: 40px; margin-bottom: -28px; } }
+
+/* v4 and v10: hero shading in the brand Dark Forest (#26342f) instead of near black */
+.wire .hero { background: var(--dark-forest); }
+.wire .hero__shade {
+  background: linear-gradient(180deg,
+    rgba(38, 52, 47, 0.58) 0%,
+    rgba(38, 52, 47, 0.27) 30%,
+    rgba(38, 52, 47, 0.16) 48%,
+    rgba(38, 52, 47, 0.22) 60%,
+    rgba(38, 52, 47, 0.65) 78%,
+    rgba(38, 52, 47, 0.98) 100%);
+}
+
+/* v4 and v10: price block photo trimmed a little, the whole skirt stays in; purchase terms under the price */
+.wire .buy__frame { height: 780px; overflow: hidden; border-radius: 6px; }
+.wire .buy__frame .buy__photo { display: block; height: 800px; border-radius: 0; margin: 0; }
+.wire .buy__sum { text-align: right; }
+@media (max-width: 900px) {
+  .wire .buy__frame { height: auto; margin-bottom: 24px; }
+  .wire .buy__frame .buy__photo { height: auto; aspect-ratio: 4 / 5; }
+}
+@media (max-width: 600px) { .wire .buy__sum { text-align: left; } }
+
+/* v4 and v10: the guarantee sits closer to the price */
+.wire .buy__note { margin-top: 32px; }
+
+/* the button lines up with the figure £45, not with the figure plus the line under it */
+@media (min-width: 601px) { .wire .buy__total { align-items: flex-start; } .wire .buy__total .btn { margin-top: 18px; } }
+
+/* v4 and v10: underlined contact link in the FAQ intro */
+.wire .faq__msg { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s; }
+.wire .faq__msg:hover { color: var(--clay-text); }
+.wire .faq__msg:focus-visible { outline: 2px solid var(--clay-text); outline-offset: 3px; }
+
+/* v4 and v10: icon style from the free landing, cream line art on a sage disc */
+.wire .way__icon { background: var(--sage); }
+
+/* hero headline a touch bigger (desktop and tablet) */
+@media (min-width: 601px) { .wire .hero--nocaps .title { font-size: calc(var(--title) * 1.4); } }

@@ -1,0 +1,198 @@
+/* ==========================================================================
+   432 Hz hero v7 — Figma Yoga-16.07, 2172:7424 (frame 1440 × 900).
+   1440 is the maximum element size: on wider screens the photo fills the
+   window and the 1320 content column stays centred. Phone and tablet layouts
+   have no Figma mockup.
+   ========================================================================== */
+
+:root {
+  --cream: #fffdf8;
+  --clay-text: #9a5f4e;
+  --clay-text-hover: #b87862;
+  --deep-green: #14211c;
+  --font-heading: "Newsreader", Georgia, serif;
+  --font-body: "DM Sans", Arial, sans-serif;
+
+  /* 76px at 1440 × 900 (Figma draws 90px), smaller on narrow or short windows */
+  --title: max(36px, min(76px, 5.3vw, 8.5vh));
+  --side: clamp(20px, 4.17vw, 60px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--deep-green);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-variation-settings: "opsz" 14;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.hero__photo, .hero__tint, .hero__shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Figma: photo 1440 × 1778 at y = −454 in the 900px frame */
+.hero__photo { z-index: -3; object-fit: cover; object-position: 50% 51.7%; }
+.hero__tint { z-index: -2; background: rgba(31, 58, 48, 0.5); mix-blend-mode: multiply; opacity: 0.5; }
+.hero__shade {
+  z-index: -1;
+  background: linear-gradient(180deg,
+    rgba(12, 22, 18, 0.5) 0%,
+    rgba(12, 22, 18, 0.22) 30%,
+    rgba(12, 22, 18, 0.08) 50%,
+    rgba(16, 28, 23, 0.6) 78%,
+    rgba(20, 33, 28, 0.95) 100%);
+}
+
+.hero__inner {
+  flex: 1;
+  display: flex; flex-direction: column;
+  width: 100%; max-width: calc(1320px + 2 * var(--side));
+  margin: 0 auto;
+  padding: clamp(20px, 4.67vh, 42px) var(--side) clamp(24px, 5vh, 45px);
+}
+
+/* Nav */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; }
+.nav__logo { font-family: var(--font-heading); font-size: 24px; line-height: 1; white-space: nowrap; }
+.nav__right { display: flex; align-items: center; gap: 24px; }
+.nav__social { display: flex; gap: 12px; }
+.nav__icon { display: block; width: 24px; height: 24px; transition: opacity .2s; }
+.nav__icon:hover { opacity: .7; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--clay-text);
+  font-size: 14px; font-weight: 600; line-height: 16px;
+  letter-spacing: 0.56px; text-transform: uppercase; text-align: center;
+  white-space: nowrap;
+  transition: background-color .2s;
+}
+.btn:hover { background: var(--clay-text-hover); }
+a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+/* Optical size as drawn in Figma */
+.nav__logo, .feature__title { font-variation-settings: "opsz" 24; }
+.offer__text { font-variation-settings: "opsz" 32; }
+
+/* Headline */
+.title {
+  margin: auto 0;
+  padding: 32px 0;
+  font-family: var(--font-heading); font-weight: 300;
+  font-size: var(--title); line-height: 1.111;
+  text-align: center;
+  text-transform: uppercase;
+}
+.title__line { display: block; white-space: nowrap; }
+.title__br { display: none; }
+
+/* Bottom row */
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 542px) minmax(0, 526.5px);
+  justify-content: space-between; align-items: end;
+  column-gap: 40px;
+  /* the headline sits midway between the nav and this row */
+}
+.features { display: flex; flex-direction: column; gap: clamp(14px, 2.67vh, 24px); }
+.feature { display: flex; align-items: center; gap: 19px; }
+.feature img { flex: none; border-radius: 50%; background: #dfe8dc; }
+.feature__title { font-family: var(--font-heading); font-weight: 400; font-size: 24px; line-height: 30px; }
+.feature__text { font-size: 16px; line-height: 24px; color: rgba(255, 253, 248, 0.8); }
+
+.offer { display: flex; flex-direction: column; align-items: flex-start; gap: 25px; margin-bottom: 7px; }
+.offer__text { font-family: var(--font-heading); font-size: clamp(24px, 2.23vw, 32px); line-height: 1.1875; }
+
+/* Tablet */
+@media (max-width: 900px) {
+  :root { --side: 32px; --title: min(calc((100vw - 64px) / 14.5), 58px); }
+  .bottom { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .offer { order: -1; margin: 0; max-width: 520px; }
+  .offer__text { font-size: 28px; }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  :root { --side: 20px; --title: min(calc((100vw - 40px) / 8.8), 48px); }
+  .hero__photo { object-position: 82% 50%; }
+  .nav__btn { display: none; }
+  .title { padding: 28px 0; line-height: 1.12; }
+  .title__line { white-space: normal; }
+  .title__br { display: inline; }
+  .bottom { row-gap: 28px; }
+  .offer { gap: 20px; }
+  .offer__text { font-size: 24px; text-wrap: balance; }
+  .offer .btn { align-self: stretch; padding: 16px 20px; }
+  .features { gap: 16px; }
+  .feature { gap: 14px; }
+  .feature__title { font-size: 20px; line-height: 26px; }
+  .feature__text { font-size: 14px; line-height: 20px; }
+}
+
+/* Phone held sideways: the page scrolls instead of squeezing */
+@media (max-height: 520px) and (min-width: 601px) {
+  .title { padding: 24px 0; }
+}
+/* Chosen layout (index.html; the previous one is a.html): one centre axis. Headline, line and button in the sky,
+   three equal columns on the water. Layered over styles.css. */
+
+.hero--centered .center {
+  display: flex; flex-direction: column; align-items: center;
+  margin: auto 0; padding: 32px 0;
+}
+.hero--centered .title { margin: 0; padding: 0; }
+.hero--centered .offer { align-items: center; gap: clamp(20px, 3.1vh, 28px); margin: clamp(16px, 2.7vh, 24px) 0 0; text-align: center; }
+.hero--centered .offer__text { max-width: 600px; font-size: 24px; line-height: 32px; text-wrap: balance; }
+
+.hero--centered .bottom { display: block; }
+.hero--centered .features {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+  width: 100%; max-width: 990px; margin: 0 auto;
+  padding-top: clamp(20px, 3.6vh, 32px);
+}
+.hero--centered .feature { flex-direction: column; justify-content: flex-start; gap: 12px; padding: 0 24px; text-align: center; }
+.hero--centered .feature__text { max-width: 220px; margin: 4px auto 0; text-wrap: balance; }
+
+@media (max-width: 900px) {
+  .hero--centered .offer { order: 0; max-width: none; }
+  .hero--centered .feature { padding: 0 8px; }
+}
+
+@media (max-width: 600px) {
+  .hero--centered .center { padding: 32px 0; }
+  .hero--centered .offer { align-self: stretch; }
+  .hero--centered .offer__text { font-size: 20px; line-height: 27px; }
+  .hero--centered .offer .btn { align-self: stretch; }
+  .hero--centered .features { grid-template-columns: 1fr; gap: 16px; padding-top: 24px; }
+  .hero--centered .feature__text { max-width: none; margin: 0; }
+  .hero--centered .feature { flex-direction: row; align-items: center; gap: 14px; padding: 0; text-align: left; }
+}
+
+/* index.html: headline in sentence case (caps.html keeps the all-caps version). Lowercase runs
+   narrower and looks smaller than caps, so it is set larger. */
+.hero--nocaps .title { text-transform: none; font-size: calc(var(--title) * 1.26); }
+
+/* Sans line under the serif headline */
+.hero--nocaps .offer__text {
+  font-family: var(--font-body); font-variation-settings: "opsz" 20;
+  font-size: 20px; line-height: 30px;
+}
+@media (max-width: 600px) {
+  .hero--nocaps .offer__text { font-size: 17px; line-height: 26px; }
+}

@@ -1,0 +1,47 @@
+/* v10: the dotted rings from the thoughts picture, without words, behind the sound samples */
+.wire .listen, .wire .ways { position: relative; overflow: hidden; isolation: isolate; }
+.listen__rings { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--cream, #fffdf8); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 0 9; }
+.listen__rings circle { animation: listen-turn linear infinite; }
+@keyframes listen-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .listen__rings circle { animation: none; } }
+.listen__rings { stroke-width: 1.65; }
+
+/* v10 hero: only the social icons at top right */
+.wire .hero .nav__btn { display: none; }
+
+/* v10 hero: slightly larger logo */
+.wire .hero .nav__logo { font-size: 28px; }
+
+/* hero: three dotted arcs at the screen edges, turning against each other */
+.hero__arcs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; fill: none; stroke: #fffdf8; stroke-width: 1.65; stroke-linecap: round; stroke-dasharray: 0 9; }
+.hero__arcs circle { animation: listen-turn linear infinite; }
+@media (max-width: 899px) { .hero__arcs { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero__arcs circle { animation: none; } }
+
+/* phones: extra overlay so hero text passes WCAG AA contrast */
+@media (max-width: 599px) {
+  .wire .hero .hero__shade::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(12,22,18,0) 0%, rgba(12,22,18,.12) 24%, rgba(12,22,18,.36) 40%, rgba(12,22,18,.39) 52%, rgba(12,22,18,.26) 68%, rgba(12,22,18,.04) 82%, rgba(12,22,18,0) 100%); }
+}
+
+/* sample cards: still swipe and scroll, without the visible scrollbar */
+.wire .listen .sounds, .wire .listen .sounds * { scrollbar-width: none; }
+.wire .listen .sounds::-webkit-scrollbar, .wire .listen .sounds *::-webkit-scrollbar { display: none; }
+
+/* sample cards: no sideways scrolling, below 1100px one under another */
+@media (max-width: 1100px) {
+  .wire .listen .sounds { display: flex; flex-direction: column; gap: 16px; overflow: visible; padding-bottom: 0; margin-bottom: 0; }
+  .wire .listen .sound-card { flex: 0 0 auto; width: 100%; height: 280px; }
+}
+
+/* 700 to 1100px: two rows of equal cards, three then two, the last spot stays empty */
+@media (min-width: 700px) and (max-width: 1100px) {
+  .wire .listen .sounds { display: grid; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .wire .listen .sound-card { grid-column: span 2; height: 400px; }
+}
+
+/* phones: same 64px rhythm around the light-to-green seam as between the other sections */
+@media (max-width: 699px) {
+  .wire .sec.being { padding-bottom: 64px; }
+  .wire .sec.listen { padding-top: 64px; }
+}
