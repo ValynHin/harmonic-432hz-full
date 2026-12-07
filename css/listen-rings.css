@@ -57,3 +57,5 @@
 }
 
 .wire .being .head > .label.muted { color: var(--muted); }
+
+.wire .hero .nav__logo, .wire .hero .nav__logo ~ * { position: relative; top: -16px; }
