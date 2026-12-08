@@ -103,3 +103,12 @@
 @media (max-width: 600px) { .wire .buy .row__tag { padding-left: 0; } }
 
 .wire .buy .row__tag { color: var(--muted); }
+
+/* phones: roomier price rows, detail as an eyebrow above a larger title */
+@media (max-width: 600px) {
+  .wire .buy .row { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 8px; padding-block: 22px; }
+  .wire .buy .row__tag { order: -1; flex-basis: auto; margin: 0; }
+  .wire .buy .row span.h4 { font-size: 23px; line-height: 29px; }
+}
+
+@media (max-width: 600px) { .wire .buy__sum > p.muted { align-self: center; width: 100%; text-align: center; } }
