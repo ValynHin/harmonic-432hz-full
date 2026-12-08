@@ -72,7 +72,7 @@
 .wire .hero .feature img[src*="original.svg"] { -webkit-mask-image: url(../assets/icons/original-wave.svg?v=2); mask-image: url(../assets/icons/original-wave.svg?v=2); }
 .wire .hero .feature img[src*="music.svg"] { -webkit-mask-image: url(../assets/icons/music.svg); mask-image: url(../assets/icons/music.svg); }
 .wire .hero .feature img { width: 44px; height: 44px; margin: -2px 0; }
-.wire .hero .nav__icon[aria-label="LinkedIn"]::after { -webkit-mask-image: url(../assets/icons/linkedin.svg); mask-image: url(../assets/icons/linkedin.svg); }
+.wire .hero .nav__icon[aria-label="YouTube"]::after { -webkit-mask-image: url(../assets/icons/youtube.svg); mask-image: url(../assets/icons/youtube.svg); }
 
 @media (max-width: 600px) { .wire .hero.hero--nocaps .title, .wire .hero.hero--nocaps .title__line { line-height: 1.02; } }
 
@@ -87,5 +87,5 @@
 
 
 /* hovered or playing card keeps its overlay, only a little lighter */
-.wire .sound-card:hover .sound-card__shade, .wire .sound-card.is-playing .sound-card__shade { opacity: .85; }
+.wire .sound-card:hover .sound-card__shade, .wire .sound-card.is-playing .sound-card__shade { opacity: .62; }
 .wire .sound-card:hover .sound-card__img, .wire .sound-card.is-playing .sound-card__img { filter: brightness(1.02) saturate(1.04); }
