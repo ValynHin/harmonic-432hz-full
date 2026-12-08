@@ -76,10 +76,10 @@
 
 @media (max-width: 600px) { .wire .hero.hero--nocaps .title, .wire .hero.hero--nocaps .title__line { line-height: 1.02; } }
 
-@media (max-width: 600px) { .wire .being .being__top { row-gap: 24px; } }
+@media (max-width: 600px) { .wire .being .being__top { row-gap: 40px; } }
 
 /* phones: smaller card headings */
 @media (max-width: 600px) {
-  .wire .being__card h3.h3, .wire .people h3.h3 { font-size: 24px; line-height: 30px; }
-  .wire .listen h3.h4, .wire .ways h3.h4, .wire .buy h3.h4 { font-size: 21px; line-height: 27px; }
+  .wire .being__card h3.h3, .wire .people h3.h3 { font-size: 27px; line-height: 33px; }
+  .wire .listen h3.h4, .wire .ways h3.h4, .wire .buy h3.h4 { font-size: 23px; line-height: 29px; }
 }
