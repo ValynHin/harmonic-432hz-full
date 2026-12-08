@@ -28,7 +28,7 @@
         circle.setAttribute("cx", cx);
         circle.setAttribute("cy", cy + dy);
         circle.setAttribute("r", r);
-        circle.setAttribute("stroke-opacity", (0.62 - 0.49 * Math.max(0, Math.min(1, (r - 167) / 210))).toFixed(3));
+        circle.setAttribute("stroke-opacity", (0.76 - 0.63 * Math.max(0, Math.min(1, (r - 167) / 210))).toFixed(3));
         // each ring turns the other way to its neighbour, at the pace of the thought rings
         circle.style.transformOrigin = `${cx}px ${cy + dy}px`;
         circle.style.animationDuration = `${(2 * Math.PI * r) / 11}s`;
