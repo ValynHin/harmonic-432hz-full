@@ -85,3 +85,5 @@
 }
 
 @media (max-width: 600px) { .wire .reviews .rating { align-self: stretch; width: 100%; box-sizing: border-box; justify-content: center; } }
+
+@media (max-width: 600px) { .wire .reviews h2.h2 { text-wrap: wrap; width: 100%; } }
