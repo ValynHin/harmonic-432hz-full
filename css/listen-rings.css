@@ -101,3 +101,5 @@
 /* price rows without numbers */
 .wire .buy .row__num { display: none; }
 @media (max-width: 600px) { .wire .buy .row__tag { padding-left: 0; } }
+
+.wire .buy .row__tag { color: var(--muted); }
