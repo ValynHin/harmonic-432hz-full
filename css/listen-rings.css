@@ -97,3 +97,7 @@
 /* phones: the product detail sits under each price row title */
 @media (max-width: 600px) { .wire .buy .row { flex-wrap: wrap; } .wire .buy .row__tag { display: block; flex-basis: 100%; margin: 4px 0 0; padding-left: 32px; } }
 @media (max-width: 600px) { .wire .buy .row { row-gap: 0; padding-bottom: 14px; } }
+
+/* price rows without numbers */
+.wire .buy .row__num { display: none; }
+@media (max-width: 600px) { .wire .buy .row__tag { padding-left: 0; } }
