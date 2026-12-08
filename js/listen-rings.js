@@ -62,12 +62,12 @@
   const draw = () => {
     const w = hero.clientWidth, h = hero.clientHeight;
     circles.forEach((c, i) => {
-      const r = Math.max(0, w / 2 - (w >= 1600 ? 60 : w >= 1440 ? 120 : 24) - i * 42);
+      const r = Math.max(0, w / 2 - (w >= 1600 ? 140 : w >= 1440 ? 120 : 24) - i * 42);
       c.setAttribute('cx', w / 2);
       c.setAttribute('cy', h / 2);
       c.setAttribute('r', r);
       // same arcs, just brighter and a bit heavier on big screens
-      c.setAttribute('stroke-opacity', (w >= 1440 ? [0.66, 0.52, 0.39, 0.27] : [0.5, 0.38, 0.27, 0.18])[i]);
+      c.setAttribute('stroke-opacity', (w >= 1600 ? [0.8, 0.66, 0.52, 0.4] : w >= 1440 ? [0.66, 0.52, 0.39, 0.27] : [0.5, 0.38, 0.27, 0.18])[i]);
       c.style.strokeWidth = '';
       c.style.transformOrigin = `${w / 2}px ${h / 2}px`;
       c.style.animationDuration = `${(2 * Math.PI * r) / 11}s`;
