@@ -87,5 +87,8 @@
 
 
 /* hovered or playing card keeps its overlay, only a little lighter */
-.wire .sound-card:hover .sound-card__shade, .wire .sound-card.is-playing .sound-card__shade { opacity: .62; }
+.wire .sound-card:hover .sound-card__shade, .wire .sound-card.is-playing .sound-card__shade { opacity: .45; }
 .wire .sound-card:hover .sound-card__img, .wire .sound-card.is-playing .sound-card__img { filter: brightness(1.02) saturate(1.04); }
+
+/* phones: the hero button hugs its label */
+@media (max-width: 600px) { .wire .hero a.btn:not(.nav__btn) { width: auto; align-self: center; margin-left: auto; margin-right: auto; padding-left: 32px; padding-right: 32px; } }
