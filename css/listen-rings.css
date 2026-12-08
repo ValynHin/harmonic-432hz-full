@@ -83,3 +83,5 @@
   .wire .being__card h3.h3, .wire .people h3.h3 { font-size: 27px; line-height: 33px; }
   .wire .listen h3.h4, .wire .ways h3.h4, .wire .buy h3.h4 { font-size: 23px; line-height: 29px; }
 }
+
+@media (max-width: 600px) { .wire .reviews .rating { align-self: stretch; width: 100%; box-sizing: border-box; justify-content: center; } }
