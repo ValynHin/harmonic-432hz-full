@@ -74,7 +74,8 @@
 
   function build() {
     const W = box.clientWidth, H = box.clientHeight, small = W < 500, big = W > 900;
-    const font = small ? 12.5 : big ? 16 : 15;
+    const up = box.closest('.split--clean') ? 1.15 : 1; // standalone hero page: slightly larger thoughts
+    const font = (small ? 12.5 : big ? 16 : 15) * up;
     const step = small ? 30 : 42, first = small ? 66 : 88;
     const reach = Math.hypot(W, H) / 2;
     const ratio = Math.min(devicePixelRatio || 1, 1.5);
