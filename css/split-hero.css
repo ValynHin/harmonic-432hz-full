@@ -107,3 +107,11 @@
   .split--expand .split__photo { transition: clip-path 1.5s cubic-bezier(.25, 0, .2, 1); }
   .split--expand .split__view.is-open .split__photo { clip-path: circle(170cqmax at 50% 50%); transition-duration: 1.5s; }
 }
+/* sequence: first the right half widens over the screen, then the picture opens inside it (closing runs in reverse) */
+@media (min-width: 901px) {
+  .split--expand .split__view { transition: left 1.4s cubic-bezier(.65, 0, .35, 1) 1.3s; }
+  .split--expand .split__view.is-open { transition: left 1.4s cubic-bezier(.65, 0, .35, 1) 0s; }
+  .split--expand .split__photo { transition: clip-path 1.3s cubic-bezier(.25, 0, .2, 1) 0s; }
+  .split--expand .split__view.is-open .split__photo { transition: clip-path 1.5s cubic-bezier(.25, 0, .2, 1) 1.2s; }
+}
+.split__photo.is-mountains { object-position: 50% 38%; }
