@@ -114,4 +114,4 @@
   .split--expand .split__photo { transition: clip-path 1.3s cubic-bezier(.25, 0, .2, 1) 0s; }
   .split--expand .split__view.is-open .split__photo { transition: clip-path 1.5s cubic-bezier(.25, 0, .2, 1) 1.2s; }
 }
-.split__photo.is-mountains { object-position: 50% 38%; }
+.split__photo.is-mountains { object-position: 50% 60%; }
