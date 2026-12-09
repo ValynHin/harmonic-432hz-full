@@ -122,3 +122,10 @@
   .split--expand .split__photo { transition: clip-path 1.5s cubic-bezier(.4, 0, .2, 1) 0s; }
   .split--expand .split__view.is-open .split__photo { transition: clip-path 2.6s cubic-bezier(.4, 0, .2, 1) .55s; }
 }
+/* a little more room for the rings: 54 / 46 */
+@media (min-width: 901px) {
+  .split--expand { grid-template-columns: round(54%, 1px) minmax(0, 1fr); }
+  .split--expand .split__view { left: round(54%, 1px); }
+  .split--expand .nav { right: 46%; }
+}
+@media (min-width: 901px) { .split--expand .title { font-size: min(4.5vw, 66px); } }
