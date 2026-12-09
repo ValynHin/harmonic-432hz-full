@@ -115,3 +115,10 @@
   .split--expand .split__view.is-open .split__photo { transition: clip-path 1.5s cubic-bezier(.25, 0, .2, 1) 1.2s; }
 }
 .split__photo.is-mountains { object-position: 50% 60%; }
+/* calmer timing: the picture starts opening as soon as the widening edge passes the centre, both slow and smooth */
+@media (min-width: 901px) {
+  .split--expand .split__view { transition: left 2.2s cubic-bezier(.45, 0, .25, 1) 1.5s; }
+  .split--expand .split__view.is-open { transition: left 2.2s cubic-bezier(.45, 0, .25, 1) 0s; }
+  .split--expand .split__photo { transition: clip-path 1.5s cubic-bezier(.4, 0, .2, 1) 0s; }
+  .split--expand .split__view.is-open .split__photo { transition: clip-path 2.6s cubic-bezier(.4, 0, .2, 1) .55s; }
+}
