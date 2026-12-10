@@ -1,0 +1,21 @@
+/* Variant 1 of the scene (story.html). Added on top of page.css. */
+.scene--story { --pin: 480vh; }
+.scene--story .scene__text { top: 42%; transform: translate(-50%, -50%); max-width: 860px; }
+.scene--story .chip { visibility: hidden; }
+
+/* the first two slides */
+.scene--story .scene__text--big { top: 30%; font-size: clamp(26px, min(8vw, 9vh), 56px); line-height: 1.2; width: calc(100% - 32px); max-width: 980px; font-variation-settings: "opsz" 56; }
+/* falling thoughts pass behind the words */
+.scene--story .scene__text { text-shadow: 0 0 12px var(--cream), 0 0 24px var(--cream); }
+
+@media (max-width: 600px) {
+  .scene--story .scene__text { top: 40%; }
+  .scene--story .scene__text--big { top: 30%; font-size: min(8vw, 31px); }
+}
+
+/* low screens: lift the large slides so the pile never reaches them */
+@media (max-height: 700px) and (min-width: 601px) {
+  .scene--story .scene__text--big { top: 27%; }
+}
+
+.scene--story [data-scene-text="1"] { top: 42%; }

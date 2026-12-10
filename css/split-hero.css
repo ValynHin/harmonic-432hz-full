@@ -18,7 +18,7 @@
   transition: clip-path 1.4s cubic-bezier(.65, 0, .35, 1); }
 .split__view.is-open .split__photo { clip-path: circle(calc(75cqmax) at 50% 50%); transition-duration: 2.2s; }
 
-.split__play { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; width: 88px; height: 88px; border: 0; border-radius: 50%; background: var(--cream, #fffdf8); color: #26342f; cursor: pointer; display: grid; place-items: center; transition: scale .25s, opacity .4s; }
+.split__play { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; width: 88px; height: 88px; border: 0; border-radius: 50%; background: var(--cream, #fffdf8); color: #25322f; cursor: pointer; display: grid; place-items: center; transition: scale .25s, opacity .4s; }
 .split__play:hover { scale: 1.06; }
 .split__play:focus-visible { outline: 2px solid var(--cream, #fffdf8); outline-offset: 4px; }
 .split__play svg { width: 28px; height: 28px; fill: currentColor; }

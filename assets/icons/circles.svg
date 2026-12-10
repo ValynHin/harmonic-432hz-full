@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Circles 2" clip-path="url(#clip0_0_133)">
+<g id="Vector">
+</g>
+<path id="Ellipse 2" d="M32.9904 12.5C37.1325 19.6744 34.6744 28.8482 27.5 32.9904C20.3256 37.1325 11.1518 34.6744 7.00962 27.5C2.86748 20.3256 5.32561 11.1518 12.5 7.00962C19.6744 2.86748 28.8482 5.32561 32.9904 12.5Z" stroke-width="1.07143" stroke-linecap="round" stroke-linejoin="round" stroke="#25322F"/>
+<circle id="Ellipse 4" cx="26.1809" cy="18.3619" r="8.57812" stroke-width="1.08128" stroke-linecap="round" stroke-linejoin="round" stroke="#25322F"/>
+<path id="Vector 4" d="M23.1603 5.47372L9.69263 31.1471" stroke="#25322F"/>
+<path id="Vector 5" d="M30.7141 30.5574L14.3038 22.134" stroke="#25322F"/>
+</g>
+<defs>
+<clipPath id="clip0_0_133">
+<rect width="40" height="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>
