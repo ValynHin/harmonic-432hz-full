@@ -180,7 +180,7 @@ a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
   .hero--centered .offer__text { font-size: 20px; line-height: 27px; }
   .hero--centered .offer .btn { align-self: stretch; }
   .hero--centered .features { grid-template-columns: 1fr; gap: 16px; padding-top: 24px; }
-  .hero--centered .feature__text { max-width: none; margin: 0; }
+  .hero--centered .feature__text { max-width: none; margin: 4px 0 0; }
   .hero--centered .feature { flex-direction: row; align-items: center; gap: 14px; padding: 0; text-align: left; }
 }
 
