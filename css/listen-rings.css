@@ -112,3 +112,26 @@
 }
 
 @media (max-width: 600px) { .wire .buy__sum > p.muted { align-self: center; width: 100%; text-align: center; } }
+
+/* Section rhythm: 100px top and bottom (60px on phones), same as the Homepage modules in Figma */
+.wire .sec.listen { padding-top: 100px; padding-bottom: 100px; }
+.wire .buy__frame { height: 784px; }
+.wire .cta { padding-top: 100px; padding-bottom: 100px; }
+@media (max-width: 900px) {
+  .wire .sec.listen { padding-bottom: 60px; }
+  .wire .buy__frame { height: auto; }
+}
+@media (max-width: 699px) { .wire .sec.listen { padding-top: 64px; } .wire .cta { padding-top: 60px; padding-bottom: 60px; } }
+
+/* Phones/tablets: 2 reviews, video, 2 reviews (as in the Figma Testimonials mobile module) */
+@media (max-width: 900px) {
+  .wire .reviews__grid { row-gap: 32px; }
+  .wire .reviews__col { display: contents; }
+  .wire .reviews__col:first-of-type .review:nth-child(1) { order: 1; }
+  .wire .reviews__col:first-of-type .review:nth-child(2) { order: 2; }
+  .wire .reviews__col:first-of-type .review:nth-child(3) { display: none; }
+  .wire .reviews__video { order: 3; }
+  .wire .reviews__col:last-of-type .review:nth-child(1) { order: 4; }
+  .wire .reviews__col:last-of-type .review:nth-child(2) { order: 5; }
+  .wire .reviews__col:last-of-type .review:nth-child(3) { display: none; }
+}
