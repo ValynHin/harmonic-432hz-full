@@ -187,10 +187,10 @@
 .wire .being .being__card .body-sm.muted { color: var(--ink); }
 .wire .being__close { line-height: 46px; }
 @media (max-width: 900px) { .wire .being__close { line-height: 37px; } }
-/* spacing as in the author cards: photo 32, label to name 24, name to text 16 */
+/* spacing as in the author cards: photo 32, label to name 20, name to text 16 */
 .wire .being__card { gap: 16px; }
 .wire .being__pic { margin-bottom: 16px; }
-.wire .being__card h3 { margin-top: 8px; }
+.wire .being__card h3 { margin-top: 4px; }
 
 /* v10: the ending reads in two steps, a quiet sentence and then one large line */
 .v10 .ending { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
