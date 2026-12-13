@@ -114,7 +114,7 @@
 @media (max-width: 600px) { .wire .buy__sum > p.muted { align-self: center; width: 100%; text-align: center; } }
 
 /* Section rhythm: 100px top and bottom (60px on phones), same as the Homepage modules in Figma */
-.wire .sec.listen { padding-top: 100px; padding-bottom: 100px; }
+.wire .sec.listen { padding-top: 100px; padding-bottom: 60px; } /* 40px less under the sound cards (user, 2026-12-13): 160px to the next heading */
 .wire .buy__frame { height: 784px; }
 .wire .cta { padding-top: 100px; padding-bottom: 100px; }
 @media (max-width: 900px) {
