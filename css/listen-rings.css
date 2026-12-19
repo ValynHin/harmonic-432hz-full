@@ -135,3 +135,28 @@
   .wire .reviews__col:last-of-type .review:nth-child(2) { order: 5; }
   .wire .reviews__col:last-of-type .review:nth-child(3) { display: none; }
 }
+
+/* desktop: the purchase note sits on the price line, in two lines */
+@media (min-width: 601px) {
+  .wire .buy__sum { display: flex; align-items: center; justify-content: flex-end; gap: 24px; }
+  .wire .buy__sum > p.muted { order: -1; text-align: right; margin: 0; }
+}
+@media (max-width: 600px) { .br-wide { display: none; } }
+
+@media (min-width: 601px) {
+  .wire .buy__total { flex-wrap: wrap; row-gap: 20px; }
+  .wire .buy__sum { margin-left: auto; flex: 0 0 auto; }
+  .wire .buy__sum > p.muted { white-space: nowrap; }
+  .wire .buy__price { white-space: nowrap; }
+}
+
+/* labels stay on one line, flush right */
+@media (min-width: 601px) { .wire .buy .row__tag { white-space: nowrap; flex: none; text-align: right; } }
+
+/* narrower desktops and tablets: a tidy stack with no gaps, price and note on the left edge, button below */
+@media (min-width: 601px) and (max-width: 1366px) {
+  .wire .buy__total { flex-direction: column; align-items: stretch; gap: 20px; }
+  .wire .buy__sum { margin-left: 0; justify-content: flex-start; align-items: center; gap: 20px; }
+  .wire .buy__sum > p.muted { order: 0; text-align: left; }
+  .wire .buy__total .btn { order: 2; margin-top: 0; align-self: stretch; text-align: center; }
+}
