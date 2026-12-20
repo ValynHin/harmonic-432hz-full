@@ -161,8 +161,8 @@
   .wire .buy__total .btn { order: 2; margin-top: 0; align-self: stretch; text-align: center; }
 }
 
-/* before/after pictures keep one proportion at every width */
-.wire .being__pic { height: auto; aspect-ratio: 1 / 1; }
+/* before/after pictures keep one landscape proportion at every width */
+.wire .being__pic { height: auto; aspect-ratio: 4 / 3; }
 
 /* phones and tablets: the cards are stacked, so the pictures become wider than tall */
-@media (max-width: 900px) { .wire .being__pic { aspect-ratio: 4 / 3; } }
+@media (max-width: 900px) { .wire .being__pic { aspect-ratio: 3 / 2; } }
